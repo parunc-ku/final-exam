@@ -19,6 +19,14 @@ class Parcel:
     """
 
     def __init__(self, tracking_id: str, owner: str):
+        self.tracking_id = tracking_id
+        self.owner = owner
+        self.collected = pending
+
+        if self.tracking_id is not str:
+            raise ValueError("tracking_id and owner must be nonempty strings")
+        elif self.owner is not str:
+            raise ValueError("tracking_id and owner must be nonempty strings")
         """Strip surrounding whitespace; reject empty/non-string values.
 
         Raise ValueError if either input is not a nonempty string
@@ -43,6 +51,7 @@ class Parcel:
         >>> Parcel(' PK-2 ', 'Nok').tracking_id
         'PK-2'
         """
+        print(self.tracking_id)
         # TODO
         raise NotImplementedError('TODO: Parcel.tracking_id')
 
@@ -53,6 +62,7 @@ class Parcel:
         >>> Parcel('PK-2', ' Nok ').owner
         'Nok'
         """
+        print(self.owner)
         # TODO
         raise NotImplementedError('TODO: Parcel.owner')
 
@@ -67,6 +77,10 @@ class Parcel:
         >>> p.collected
         True
         """
+        if self.collected == 'pending':
+            print("False")
+        if self.collected == 'collected':
+            print("true")
         # TODO
         raise NotImplementedError('TODO: Parcel.collected')
 
@@ -82,6 +96,9 @@ class Parcel:
         ...
         ValueError: parcel already collected
         """
+        if self.collected == collected:
+            raise ValueError("parcel already collected")
+        self.collected = collected
         # TODO
         raise NotImplementedError('TODO: Parcel.mark_collected')
 
@@ -95,5 +112,6 @@ class Parcel:
         >>> str(p)
         'PK-2 | Nok | collected'
         """
+        print(f"'{self.tracking_id} | {self.owner} | {self.collected}'")
         # TODO
         raise NotImplementedError('TODO: Parcel.__str__')
